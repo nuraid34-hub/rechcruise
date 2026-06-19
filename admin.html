@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Админ-панель - РечКруиз</title>
+    <link rel="stylesheet" href="./css/styles.css" />
+    <link rel="stylesheet" href="./css/admin.css" />
+  </head>
+  <body>
+    <!-- Глобальный спиннер -->
+    <div
+      id="global-spinner-overlay"
+      class="spinner-overlay"
+      style="display: flex"
+    >
+      <div class="spinner"></div>
+    </div>
+
+    <!-- Header -->
+    <header>
+      <div class="container">
+        <div class="header-content">
+          <a href="index.html" class="logo">
+            <div class="logo-icon">⚓</div>
+            <div class="logo-text">
+              <h2>РечКруиз</h2>
+              <p>Путешествия по рекам</p>
+            </div>
+          </a>
+          <nav>
+            <ul>
+              <li><a href="index.html">Главная</a></li>
+              <li><a href="catalog.html">Круизы</a></li>
+              <li><a href="fleet.html">Флот</a></li>
+              <li><a href="about.html">О компании</a></li>
+              <li><a href="contacts.html">Контакты</a></li>
+            </ul>
+          </nav>
+          <div id="header-auth-controls">
+            <button class="btn btn-outline" data-action="open-auth">
+              Войти
+            </button>
+            <a
+              href="booking.html"
+              class="btn btn-primary"
+              data-action="guest-booking"
+              >Забронировать</a
+            >
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main style="padding: 60px 0; visibility: hidden">
+      <div class="container">
+        <div class="admin-header">
+          <h1>Админ-панель</h1>
+          <p>Управление сообщениями и бронированиями</p>
+        </div>
+
+        <div class="admin-tabs">
+          <button class="admin-tab active" data-tab="bookings">
+            Бронирования
+          </button>
+          <button class="admin-tab" data-tab="messages">Сообщения</button>
+        </div>
+
+        <!-- Содержимое вкладок -->
+        <div class="admin-content-wrapper">
+          <!-- Бронирования -->
+          <div class="admin-content active" id="bookings-content">
+            <h2>Последние бронирования</h2>
+            <div id="bookings-list" class="data-list">
+              <!-- Сюда будут загружаться бронирования -->
+            </div>
+          </div>
+
+          <!-- Сообщения -->
+          <div class="admin-content" id="messages-content">
+            <h2>Сообщения от пользователей</h2>
+            <div id="messages-list" class="data-list">
+              <!-- Сюда будут загружаться сообщения -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/admin.js"></script>
+  </body>
+</html>
